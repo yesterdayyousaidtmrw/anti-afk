@@ -44,12 +44,15 @@ def move_mouse(x, y):
 
 
 def nudge():
-    """Jiggle the cursor a hair and put it back. Posts real mouse-moved events,
-    which resets the system idle timer and keeps the screen awake."""
+    """Jiggle the cursor a hair back and forth and leave it exactly where it
+    started. Posts real mouse-moved events, which resets the system idle timer
+    and keeps the screen awake while keeping the pointer in the same spot."""
     x, y = mouse_location()
-    move_mouse(x + NUDGE_PIXELS, y)
-    time.sleep(0.05)
-    move_mouse(x, y)
+    for _ in range(2):
+        move_mouse(x + NUDGE_PIXELS, y)
+        time.sleep(0.05)
+        move_mouse(x, y)
+        time.sleep(0.05)
 
 
 def main():
